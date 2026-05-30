@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { height: 100%; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #FAF9FF;
+    color: #051A3E;
+    @apply antialiased;
+  }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(0,61,155,0.15); border-radius: 9999px; }
+  h1,h2,h3,h4 { font-family: 'Manrope', sans-serif; }
+}
+
+@layer components {
+  /* Gradient buttons */
+  .btn-primary {
+    @apply bg-gradient-to-br from-primary via-primary-container to-blue-600 text-white font-bold rounded-xl
+           px-5 py-3 text-sm transition-all duration-200 hover:opacity-90 active:scale-[0.98]
+           flex items-center gap-2 shadow-float;
+  }
+  .btn-secondary {
+    @apply bg-surface-low text-on-surface font-semibold rounded-xl px-5 py-3 text-sm
+           transition-all duration-200 hover:bg-surface-mid active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply text-on-surface-variant font-semibold rounded-xl px-4 py-2.5 text-sm
+           transition-all duration-200 hover:bg-surface-low hover:text-on-surface;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-2xl p-6 shadow-editorial;
+  }
+  .card-sm {
+    @apply bg-white rounded-xl p-4 shadow-editorial;
+  }
+
+  /* Nav item */
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-xl cursor-pointer
+           transition-all duration-200 text-sm font-medium text-on-surface-variant
+           hover:bg-primary/5 hover:text-on-surface;
+  }
+  .nav-item.active {
+    @apply bg-primary/10 text-primary font-semibold;
+  }
+
+  /* Tag / pill chips */
+  .tag {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .tag-primary  { @apply bg-primary-fixed text-primary; }
+  .tag-success  { @apply bg-secondary-fixed text-secondary; }
+  .tag-warning  { @apply bg-yellow-100 text-yellow-800; }
+  .tag-error    { @apply bg-red-100 text-error; }
+  .tag-purple   { @apply bg-tertiary-container text-tertiary; }
+
+  /* Entity highlights */
+  .entity-disease  { @apply bg-red-50 text-error border-b-2 border-error rounded-sm px-1; }
+  .entity-drug     { @apply bg-primary-fixed text-primary border-b-2 border-primary rounded-sm px-1; }
+  .entity-symptom  { @apply bg-yellow-50 text-yellow-800 border-b-2 border-yellow-400 rounded-sm px-1; }
+  .entity-anatomy  { @apply bg-secondary-fixed text-secondary border-b-2 border-secondary rounded-sm px-1; }
+  .entity-lab      { @apply bg-tertiary-container text-tertiary border-b-2 border-tertiary rounded-sm px-1; }
+
+  /* Glass panels */
+  .glass-panel {
+    background: rgba(218, 226, 255, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .secure-glow {
+    box-shadow: inset 0 0 20px rgba(0,61,155,0.06), 0 4px 24px -8px rgba(0,61,155,0.08);
+  }
+
+  /* Confidence progress bar */
+  .conf-track { @apply h-1 rounded-full bg-outline-variant/30 overflow-hidden; }
+  .conf-bar   { @apply h-full rounded-full bg-gradient-to-r from-primary to-primary-container transition-all duration-1000; }
+
+  /* Skeleton shimmer */
+  .skeleton {
+    background: linear-gradient(90deg, #E5E7F7 25%, #F1F3FF 50%, #E5E7F7 75%);
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-md;
+  }
+
+  /* Upload zone */
+  .upload-zone {
+    @apply border-2 border-dashed border-outline-variant/60 rounded-xl p-6 text-center
+           cursor-pointer transition-all duration-300
+           hover:border-primary hover:bg-primary-fixed/20;
+  }
+  .upload-zone.drag-over {
+    @apply border-primary bg-primary-fixed/30;
+  }
+
+  /* Input fields */
+  .clinical-input {
+    @apply w-full bg-surface-low border-none rounded-xl px-4 py-3 text-sm text-on-surface
+           font-body placeholder:text-on-surface-variant/50 focus:ring-2 focus:ring-primary/20
+           focus:outline-none transition-all duration-200;
+  }
+
+  /* Section label */
+  .section-label {
+    @apply text-[10px] font-bold tracking-[0.15em] uppercase text-on-surface-variant/50 px-4 py-1 mt-3;
+  }
+
+  /* Stagger animations */
+  .stagger-1 { animation-delay: 50ms; }
+  .stagger-2 { animation-delay: 100ms; }
+  .stagger-3 { animation-delay: 150ms; }
+  .stagger-4 { animation-delay: 200ms; }
+  .stagger-5 { animation-delay: 250ms; }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #003D9B, #0052CC);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
